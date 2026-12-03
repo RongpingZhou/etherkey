@@ -334,7 +334,8 @@ void c_parse(char* str) {
       break;
   }
   if (key_pressing) {
-    while (micros() - start <= (116240)) // mean value from the paper titiled "Observations on Typing from 136 Million Keystrokes"
+    // while (micros() - start <= (116240)) // mean value from the paper titiled "Observations on Typing from 136 Million Keystrokes"
+    while (micros() - start <= (66667)) // mean value from the paper titiled "Observations on Typing from 136 Million Keystrokes"
     {
       clear_serial_buffer();
     }
