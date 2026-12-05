@@ -300,7 +300,6 @@ void c_parse(char* str) {
     key_pressing = false;
     return;
   }
-  unsigned long start = micros();
 #ifdef MYDEBUG
   SerialPrintfln("\tCommand: %-15s -> %x", pch, str2int(pch));
 #endif
@@ -333,6 +332,9 @@ void c_parse(char* str) {
       }
       break;
   }
+  // Time the hold from when the keys are pressed, not from when the command was
+  // parsed: MYDEBUG prints block on Serial1 (57600 baud) and would shorten the hold.
+  unsigned long start = micros();
   if (key_pressing) {
     // while (micros() - start <= (116240)) // mean value from the paper titiled "Observations on Typing from 136 Million Keystrokes"
     while (micros() - start <= (66667)) // mean value from the paper titiled "Observations on Typing from 136 Million Keystrokes"
